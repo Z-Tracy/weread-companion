@@ -1,0 +1,5 @@
+node_modules/
+dist/
+weread-companion-extension.zip
+.DS_Store
+*.local

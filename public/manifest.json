@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "知脉 · 微信读书深度伴读助手",
+  "short_name": "知脉伴读",
+  "version": "0.1.0",
+  "description": "专为微信读书网页版与专业技术阅读打造的侧边栏伴读副驾驶：章节 GPS 导读、卡壳三层降维拆解（支持框选截图识图）、费曼输出检验与 SM-2 卡片沉淀。",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "打开知脉伴读侧边栏",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "sidePanel",
+    "activeTab",
+    "scripting",
+    "storage",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://weread.qq.com/*", "http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
